@@ -24,7 +24,8 @@ function Lightbox({ src, alt, t, onClose }) {
 function Project({ p, lang, t, onClose, zoom }) {
   const L = (o) => o[lang]
   useEffect(() => { const k = (e) => e.key === 'Escape' && onClose(); addEventListener('keydown', k); return () => removeEventListener('keydown', k) }, [onClose])
-  const gal = (list) => <div className="gal">{list.map((s) => <button key={s} onClick={() => zoom({ src: s, alt: L(p.title) })}><img loading="lazy" src={s} alt={L(p.title)} /></button>)}</div>
+  const gal = (list) => <div className="gal">{list.map((x) => { const it = typeof x === 'string' ? { src: x } : x; const cap = it.t ? L(it.t) : L(p.title)
+    return (<figure className={`fig${it.tall ? ' tall' : ''}`} key={it.src}><button onClick={() => zoom({ src: it.src, alt: cap })}><img loading="lazy" src={it.src} alt={cap} /></button>{it.t && <figcaption><b>{L(it.t)}</b><span>{L(it.d)}</span></figcaption>}</figure>) })}</div>
   return (<div className="modal" role="dialog" aria-modal="true" aria-label={L(p.title)} onClick={(e) => e.target === e.currentTarget && onClose()}>
     <div className="modal-in">
       <button className="x" onClick={onClose} aria-label={t.close}>×</button>
@@ -88,7 +89,7 @@ export default function App() {
       <section id="projects" className="sec"><div className="wrap"><p className="eyebrow rv">03</p><h2 className="rv">{t.projT}</h2><p className="sub rv">{t.projS}</p>
         <div className="filters">{categories.map((c) => <button key={c} className={cat === c ? 'on' : ''} onClick={() => setCat(c)}>{t.cat[c]}</button>)}</div>
         <div className="cards">{list.map((p) => <button key={p.id} className="pc rv" onClick={() => setOpen(p)}>
-          <span className="ph"><img loading="lazy" src={sm(p.cover ? `./assets/img/${p.cover}.webp` : p.images[0])} alt={p.title[lang]} style={{ objectPosition: p.pos || '50% 50%' }} /></span>
+          <span className="ph"><img loading="lazy" src={sm(p.cover ? `./assets/img/${p.cover}.webp` : (p.images[0] || p.drawings[0]).src || p.images[0] || p.drawings[0])} alt={p.title[lang]} style={{ objectPosition: p.pos || '50% 50%' }} /></span>
           <span className="cap"><small>{t.cat[p.cat]}</small><b>{p.title[lang]}</b><em>{p.short[lang]}</em><i>{t.open} {t.arrow}</i></span></button>)}</div></div></section>
 
       <section id="experience" className="sec alt exp"><div className="wrap"><p className="eyebrow rv">04</p><h2 className="rv">{t.expT}</h2>

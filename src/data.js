@@ -14,6 +14,7 @@ export const TG = {
   vill: B('Villa Floor Plan', 'مسقط فيلا'),
 }
 
+const F = (f, te, ta, de, da) => ({ src: `./assets/img/${f}.webp`, t: B(te, ta), d: B(de, da) })
 const I = (f) => `./assets/img/${f}.webp`
 export const projects = [
   { id: 'glass-tower', cat: 'commercial', cover: 'tower',
@@ -40,6 +41,40 @@ export const projects = [
     specs: [S('Presentation', 'العرض', 'Front and side elevations, rooftop terrace, living interior, 3D floor plan', 'الواجهة الأمامية والجانبية، التراس العلوي، المعيشة الداخلية، مسقط ثلاثي الأبعاد'),
       S('Materials', 'الخامات', 'Natural stone, wood panels, metal, glass, concrete', 'حجر طبيعي، ألواح خشبية، معدن، زجاج، خرسانة')],
     technical: ['arch', 'int', 'light', 'viz'], images: [I('villa-night'), I('villa-board')], drawings: [] },
+
+  { id: 'master-suite', cat: 'interior', cover: 'bedroom-main',
+    title: B('Master Bedroom Suite — Walnut, Marble & Gold', 'جناح نوم رئيسي — جوز ورخام وذهب'),
+    short: B('A master suite zoned for sleeping, sitting, working and dressing, in walnut, marble and brass under layered cove lighting.', 'جناح رئيسي مقسّم للنوم والجلوس والعمل والتزيين، بالجوز والرخام والنحاس تحت إضاءة مخفية متدرجة.'),
+    role: B('Interior design, space planning, technical drawings and 3D visualization', 'التصميم الداخلي وتوزيع الفراغات والرسومات الفنية والتصور ثلاثي الأبعاد'),
+    overview: B('One continuous suite organised in clear zones: sleeping, sitting, work desk, walk-in closet and dressing vanity. The design moves from plan to detail, so circulation, storage and lighting are resolved before anything is built.',
+      'جناح متصل واحد منظَّم في مناطق واضحة: النوم والجلوس ومكتب العمل وغرفة الملابس ومنضدة التزيين. ينتقل التصميم من المسقط إلى التفصيل، فتُحسم الحركة والتخزين والإضاءة قبل أي تنفيذ.'),
+    approach: B('A restrained palette of walnut veneer, marble with gold veining, brass trims and suede-finish panels, lit in layers: ceiling coves, a ring chandelier, backlit shelves and mirrors. Light defines the zones; joinery hides the clutter.',
+      'لوحة خامات هادئة من قشرة الجوز والرخام بعروق ذهبية والحواف النحاسية والألواح المكسوة بخامة شبيهة بالسويد، مضاءة على طبقات: إضاءة سقف مخفية وثريا حلقات ورفوف ومرايا مضاءة من الخلف. الضوء يحدد المناطق، والنجارة تُخفي الفوضى.'),
+    specs: [S('Zones', 'المناطق', 'Sleeping, sitting, work desk, walk-in closet, dressing vanity', 'النوم، الجلوس، مكتب العمل، غرفة الملابس، منضدة التزيين'),
+      S('Materials', 'الخامات', 'Walnut veneer slats, marble with gold veining, brass trims, suede-finish doors, polished porcelain floor', 'شرائح قشرة جوز، رخام بعروق ذهبية، حواف نحاسية، أبواب بخامة شبيهة بالسويد، أرضية بورسلان لامعة'),
+      S('Lighting', 'الإضاءة', 'Layered ceiling coves, ring chandelier, recessed spotlights, backlit shelves and mirrors', 'إضاءة سقف مخفية متدرجة، ثريا حلقات، كشافات غائرة، رفوف ومرايا مضاءة من الخلف'),
+      S('Documentation', 'التوثيق', 'Dimensioned part plan, presentation board and 3D renders', 'مسقط جزئي مؤشَّر الأبعاد، لوحة عرض، صور ثلاثية الأبعاد')],
+    technical: ['int', 'plan', 'light', 'mat', 'draw'],
+    images: [
+      F('bedroom-main', 'Master Suite — One Calm Plan', 'الجناح الرئيسي — مخطط واحد هادئ',
+        'A walnut-slat screen with a lit planter separates sleeping from entry; a layered cove ceiling and ring chandelier centre the bed, with seating and desk by the arched window.',
+        'يفصل حاجز من شرائح الجوز مع حوض نباتات مضاء منطقة النوم عن المدخل، ويتوسط السقف المتدرج وثريا الحلقات السرير، مع الجلوس والمكتب عند النافذة المقوّسة.'),
+      F('bedroom-suite', 'Continuity from Bed to Wardrobe', 'تواصل بصري من السرير إلى الخزانة',
+        'An upholstered headboard, a marble panel with gold veining and a walnut wardrobe wall share one warm palette over polished porcelain, so the room reads as a single volume.',
+        'يتشارك الرأس المنجّد ولوح الرخام بعروق ذهبية وجدار خزائن الجوز لوحة دافئة واحدة فوق بورسلان لامع، فتُقرأ الغرفة كحجم متصل واحد.'),
+      F('bedroom-closet', 'Walk-In Closet — Storage as Architecture', 'غرفة الملابس — التخزين كعمارة',
+        'Full-height suede-finish wardrobes with walnut veneer and brass edging, backlit display shelves and a slatted divider; recessed spotlights keep the light even and glare-free.',
+        'خزائن بكامل الارتفاع بأبواب بخامة شبيهة بالسويد وقشرة جوز وحواف نحاسية، مع رفوف عرض مضاءة وقاطع شرائحي؛ وتُبقي الكشافات الغائرة الإضاءة متساوية بلا وهج.'),
+      F('bedroom-dressing', 'Dressing & Vanity — Every Detail in Reach', 'التسريح والتزيين — كل تفصيل في متناول اليد',
+        'A floating walnut vanity beneath a backlit rounded mirror, a tufted pouf and flush doors with brass pulls: clean lines and concealed storage keep surfaces calm.',
+        'منضدة تزيين معلّقة من الجوز تحت مرآة مستديرة مضاءة من الخلف، ومقعد منجّد وأبواب مسطحة بمقابض نحاسية؛ خطوط نظيفة وتخزين مخفي يُبقيان الأسطح هادئة.')],
+    drawings: [
+      F('bedroom-plan', 'Precision First — Dimensioned Part Plan', 'الدقة أولاً — مسقط جزئي مؤشَّر الأبعاد',
+        'First-floor plan of the suite with overall dimensions of 10.65 m, 7.90 m, 4.95 m and 2.45 m, and annotated zones: display closet, TV console, laptop table and two decorative features.',
+        'مسقط الطابق الأول للجناح بأبعاد عامة 10.65 م و7.90 م و4.95 م و2.45 م، مع توضيح المناطق: خزانة عرض ووحدة تلفاز وطاولة عمل وعنصرَي زخرفة.'),
+      F('bedroom-board', 'Presentation Board — Concept to Materials', 'لوحة العرض — من الفكرة إلى الخامات',
+        'Grand bedroom, walk-in closet, dressing area and detailed layout on one board, with a material palette of natural stone, wood panels, metal, glass and gold.',
+        'غرفة النوم الكبرى وغرفة الملابس وركن التزيين والمسقط التفصيلي على لوحة واحدة، مع لوحة خامات من الحجر الطبيعي وألواح الخشب والمعدن والزجاج والذهب.')] },
 
   { id: 'cream-louvre', cat: 'residential', cover: 'cream', pos: '50% 35%',
     title: B('Residential Building — Stone & Timber Louvres', 'مبنى سكني — حجر وشرائح خشبية'),
@@ -176,3 +211,6 @@ export const services = [
   { k: 'qa', icon: '✓', en: ['QA/QC & Site Supervision', 'Checking work on site so what is built matches what was designed.'], ar: ['ضمان ومراقبة الجودة والإشراف', 'متابعة العمل في الموقع ليطابق المنفّذ ما صُمّم.'], tech: { en: 'Technical: quality assurance / quality control and supervision of works.', ar: 'تقنياً: ضمان ومراقبة الجودة والإشراف على الأعمال.' } },
   { k: 'land', icon: '❦', en: ['Landscape Design', 'Gardens, pools and outdoor living designed together with the building.'], ar: ['تصميم المناظر الطبيعية', 'حدائق ومسابح ومساحات خارجية مصممة مع المبنى.'] },
 ]
+
+// Portrait drawings are shown at a limited height so they do not dominate the gallery
+projects.find((p) => p.id === 'master-suite').drawings[0].tall = true
