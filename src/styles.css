@@ -72,3 +72,4 @@ nav{position:fixed;inset:0;background:var(--ivory);flex-direction:column;justify
 
 .fig{margin:0}.fig button{display:block;width:100%}.fig figcaption{display:grid;gap:.15rem;padding:.6rem .15rem 0}.fig figcaption b{font-family:var(--s);font-size:1.08rem;font-weight:600;line-height:1.25}[dir=rtl] .fig figcaption b{font-family:'Cairo';font-size:.98rem}.fig figcaption span{font-size:.86rem;opacity:.82;line-height:1.6}
 .fig.tall button{background:#fff;border-radius:4px 22px 4px 22px;overflow:hidden}.fig.tall img{max-height:520px;width:auto;margin-inline:auto;border-radius:0}
+.modal-in .gal .fig:not(.tall) img{max-height:600px;object-fit:cover;object-position:50% 40%}
